@@ -22,7 +22,7 @@ var payload embed.FS
 
 const gameHash = "08759a5516f9837920ea504436236bbab89d0826a8e4d04ff106345177b5345d"
 const backupFolder = "_SelectiveKR_Backup"
-const version = "1.6.1"
+const version = "1.6.2"
 
 type Entry struct {
 	Path     string `json:"path"`

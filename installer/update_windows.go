@@ -34,14 +34,16 @@ func renderUpdate() {
 	label("설치기 업데이트", 306, 40, 658, 45, large)
 	label("GitHub Releases · ANKP 정식 버전", 306, 91, 658, 24, small)
 	label("GitHub 인증 · 비공개 저장소", 306, 132, 658, 25, bold)
-	tokenStatus = label(authStatus(), 306, 162, 658, 24, small)
-	tokenEdit = makeCtrl("EDIT", "", WS_TABSTOP|0x80|0x20, 0, 306, 192, 420, 36, ID_TOKEN_EDIT, font, true)
+	tokenStatus = label(authStatus(), 306, 160, 658, 24, bold)
+	tokenRemoteStatus = label("GitHub 인증 상태: 미확인 · 업데이트 확인 필요", 306, 186, 658, 24, small)
+	tokenEdit = makeCtrl("EDIT", "", WS_TABSTOP|0x80|0x20, 0, 306, 215, 420, 36, ID_TOKEN_EDIT, font, true)
 	api(u, "SendMessageW", tokenEdit, 0xC5, 255, 0)
 	api(u, "SendMessageW", tokenEdit, 0x1501, 0, w("Fine-grained 토큰 입력 (저장 후 표시하지 않음)"))
-	btn(ID_SAVE_TOKEN, "저장", 736, 192, 108, 36, true)
-	btn(ID_DELETE_TOKEN, "삭제", 854, 192, 110, 36, true)
-	btn(ID_TOKEN_PAGE, "GitHub 토큰 생성", 306, 238, 658, 35, true)
-	label("현재 설치기 v"+version+" · Windows x64", 306, 290, 658, 27, small)
+	btn(ID_SAVE_TOKEN, "토큰 저장", 736, 215, 108, 36, true)
+	btn(ID_DELETE_TOKEN, "토큰 삭제", 854, 215, 110, 36, true)
+	btn(ID_TOKEN_PAGE, "GitHub 토큰 생성", 306, 259, 321, 34, true)
+	btn(ID_REFRESH_TOKEN, "저장 상태 다시 확인", 643, 259, 321, 34, true)
+	label("현재 설치기 v"+version+" · Windows x64", 306, 298, 658, 24, small)
 	heading := updateHeading
 	if availableUpdate != nil {
 		heading = "새 버전 v" + availableUpdate.Version
@@ -67,11 +69,14 @@ func beginUpdateJob(download bool) {
 		return
 	}
 	token, e := readToken()
+	refreshAuthStatus()
 	if e != nil {
+		setRemoteAuthStatus("미확인 · 저장 정보 읽기 실패")
 		notice(e.Error(), 0x30)
 		return
 	}
 	if token == "" {
+		setRemoteAuthStatus("미확인 · 토큰 미저장")
 		notice("현재 저장소는 비공개입니다. GitHub 토큰을 입력하고 저장한 뒤 업데이트를 확인하세요.", 0x30)
 		return
 	}
@@ -99,6 +104,7 @@ func beginUpdateJob(download bool) {
 	if download {
 		setText(updateStatus, "다운로드 중…")
 	} else {
+		setRemoteAuthStatus("확인 중…")
 		setText(updateStatus, "최신 릴리스 확인 중…")
 		setText(updateDetail, "GitHub에 연결 중입니다. 최대 20초 이내에 결과를 표시합니다.")
 		availableUpdate = nil
@@ -145,7 +151,11 @@ func updateTick() {
 				api(u, "EnableWindow", h, 1)
 			}
 			api(u, "EnableWindow", tokenEdit, 1)
+			refreshAuthStatus()
 			if r.err != nil {
+				if !r.downloading {
+					setRemoteAuthStatus("확인 실패 · 아래 오류를 확인하세요")
+				}
 				updateHeading = "업데이트 작업 실패"
 				setText(updateStatus, updateHeading)
 				updateMessage = r.err.Error() + "\n기존 설치기는 변경하지 않았습니다."
@@ -155,6 +165,7 @@ func updateTick() {
 				return
 			}
 			if !r.downloading {
+				setRemoteAuthStatus("인증 성공 · 릴리스 접근 확인")
 				availableUpdate = r.info
 				if r.info == nil {
 					updateHeading = "최신 버전 사용 중"
