@@ -4,10 +4,6 @@
 
 ## 파일
 
-| 버전 | 파일 | 상태 |
-| --- | --- | --- |
-| 1.6.0 | `GTAIV_ANKP_Setup_1.6.0.exe` | 빌드 완료 · 릴리스 첨부 대기 |
-
 [Releases](https://github.com/UseTheZoo/GTAIV-ANKP/releases)
 
 ## 개인용 업데이트
