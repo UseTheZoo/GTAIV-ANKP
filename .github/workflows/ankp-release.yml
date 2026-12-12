@@ -1,0 +1,59 @@
+name: ANKP release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['installer/VERSION']
+permissions:
+  contents: write
+concurrency:
+  group: ankp-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: installer/go.mod
+          cache: false
+      - name: Validate version and private repository
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ github.event.repository.private }}" = "true"
+          v="$(cat installer/VERSION)"
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fx "const version = \"$v\"" installer/core.go
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Prepare fonts and build
+        working-directory: installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output Pretendard-1.3.9.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip
+          echo '04be351a74d6bf7d60c480a3087e51d185485d35a52023142af1df19eb8c428a  Pretendard-1.3.9.zip' | sha256sum -c -
+          python3 prepare_fonts.py
+          python3 build_resources.py
+          clang --target=x86_64-w64-windows-gnu -c -x assembler icon_resource.s.txt -o icon_windows_amd64.syso
+          v="$(cat VERSION)"
+          mkdir -p ../dist
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H windowsgui" -o "../dist/GTAIV_ANKP_Setup_$v.exe" .
+          ANKP_TEST_EXE="$(realpath "../dist/GTAIV_ANKP_Setup_$v.exe")" go test -v ./...
+          cd ../dist
+          sha256sum "GTAIV_ANKP_Setup_$v.exe" > SHA256SUMS.txt
+      - name: Publish a new release without replacing old versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; no changes made."
+            exit 0
+          fi
+          gh release create "$tag" "dist/GTAIV_ANKP_Setup_$VERSION.exe" dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ANKP $VERSION" --notes "Private ANKP installer build." --latest
