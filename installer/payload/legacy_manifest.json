@@ -1,0 +1,34 @@
+{
+  "vanilla": {
+    "TBoGT/common/data/fonts_j.dat": "66c3bf493db7dcf78535acd184a74d97d8f9c17f8e6b523689dff5bce42fdb84",
+    "TBoGT/common/text/american.gxt": "c1ae9be0e2a2c8cc756ea4beecb13e68212b963bb592313858cad31d01cb40c8",
+    "TBoGT/pc/textures/fonts_j.wtd": "81e00c10ccd2a93605cff25a9172a2052412fcf9c2de9e062647add3a4d340c8",
+    "TLAD/common/data/fonts_j.dat": "66c3bf493db7dcf78535acd184a74d97d8f9c17f8e6b523689dff5bce42fdb84",
+    "TLAD/common/text/american.gxt": "c34c8701108d0e40f3b0fa3662424871e6c51e81d8d022f2d56ab3a2aa9e005b",
+    "TLAD/pc/textures/fonts_j.wtd": "81e00c10ccd2a93605cff25a9172a2052412fcf9c2de9e062647add3a4d340c8",
+    "common/data/fonts_j.dat": "66c3bf493db7dcf78535acd184a74d97d8f9c17f8e6b523689dff5bce42fdb84",
+    "common/text/american.gxt": "9255f6c302ca8a1415c2ae2bd643436b80db4dbf48be4d576563803ea1cd9857",
+    "dinput8.dll": "d5a059aa467a7a7127c8f6169f79fa63ff0f55986ee9eb2fd9a281bebf2aa2e6",
+    "pc/textures/fonts_j.wtd": "81e00c10ccd2a93605cff25a9172a2052412fcf9c2de9e062647add3a4d340c8",
+    "plugins/KoreanPatch.asi": "e2a6b9ca3ae2f6da75e030052ba2178a02628523bfcc0a272f3079ef9e9cd2c3",
+    "plugins/KoreanPatch.ini": "b9c2b42165e1c9b68b1789bfe8875faf06025b5cd227f25d306f77becc538b5e",
+    "plugins/KoreanPatchWebFix.asi": "c1799c1a42ce93f0813615cee5aefb1f8a51242be627dd8027b6628fd8e55b51",
+    "plugins/KoreanPatch_web.dat": "5566b4cae017f15eed7eec8310ae82f74188954855b0075b786ce518932d905b"
+  },
+  "fusionfix": {
+    "plugins/KoreanPatch.asi": "e2a6b9ca3ae2f6da75e030052ba2178a02628523bfcc0a272f3079ef9e9cd2c3",
+    "plugins/KoreanPatch.ini": "b9c2b42165e1c9b68b1789bfe8875faf06025b5cd227f25d306f77becc538b5e",
+    "plugins/KoreanPatchWebFix.asi": "c1799c1a42ce93f0813615cee5aefb1f8a51242be627dd8027b6628fd8e55b51",
+    "plugins/KoreanPatch_web.dat": "5566b4cae017f15eed7eec8310ae82f74188954855b0075b786ce518932d905b",
+    "update/TBoGT/common/data/fonts_j.dat": "66c3bf493db7dcf78535acd184a74d97d8f9c17f8e6b523689dff5bce42fdb84",
+    "update/TBoGT/common/text/american.gxt": "c1ae9be0e2a2c8cc756ea4beecb13e68212b963bb592313858cad31d01cb40c8",
+    "update/TBoGT/pc/textures/fonts_j.wtd": "81e00c10ccd2a93605cff25a9172a2052412fcf9c2de9e062647add3a4d340c8",
+    "update/TLAD/common/data/fonts_j.dat": "66c3bf493db7dcf78535acd184a74d97d8f9c17f8e6b523689dff5bce42fdb84",
+    "update/TLAD/common/text/american.gxt": "c34c8701108d0e40f3b0fa3662424871e6c51e81d8d022f2d56ab3a2aa9e005b",
+    "update/TLAD/pc/textures/fonts_j.wtd": "81e00c10ccd2a93605cff25a9172a2052412fcf9c2de9e062647add3a4d340c8",
+    "update/common/data/fonts_j.dat": "66c3bf493db7dcf78535acd184a74d97d8f9c17f8e6b523689dff5bce42fdb84",
+    "update/common/text/american.gxt": "9255f6c302ca8a1415c2ae2bd643436b80db4dbf48be4d576563803ea1cd9857",
+    "update/common/text/americanFF.gxt": "c06c7189db543f94ee6d00fc70399ccbfa6eb30f631ecb8b9dca88958d837e0e",
+    "update/pc/textures/fonts_j.wtd": "81e00c10ccd2a93605cff25a9172a2052412fcf9c2de9e062647add3a4d340c8"
+  }
+}
