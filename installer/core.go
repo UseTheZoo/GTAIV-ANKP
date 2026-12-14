@@ -22,7 +22,7 @@ var payload embed.FS
 
 const gameHash = "08759a5516f9837920ea504436236bbab89d0826a8e4d04ff106345177b5345d"
 const backupFolder = "_SelectiveKR_Backup"
-const version = "1.6.2"
+const version = "1.6.3"
 
 type Entry struct {
 	Path     string `json:"path"`
@@ -67,6 +67,15 @@ func validRel(s string) bool {
 	return true
 }
 func loadPackage(mode string) (Package, error) {
+	p, e := loadBasePackage(mode)
+	if e != nil {
+		return p, e
+	}
+	return applyMissionTitle163(mode, p)
+}
+
+// The embedded archives remain the verified 1.5–1.6.2 payloads.
+func loadBasePackage(mode string) (Package, error) {
 	var p Package
 	p.Files = map[string][]byte{}
 	if mode != "vanilla" && mode != "fusionfix" {
@@ -263,7 +272,11 @@ func matchesLegacy(r Record) bool {
 		return true
 	}
 	h, e = legacy14Hashes(r.Mode)
-	return e == nil && recordMatches(r, h)
+	if e == nil && recordMatches(r, h) {
+		return true
+	}
+	p, e := loadBasePackage(r.Mode)
+	return e == nil && recordMatches(r, p.Hashes)
 }
 func recordMatches(r Record, hashes map[string]string) bool {
 	if len(r.Entries) != len(hashes) {

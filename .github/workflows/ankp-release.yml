@@ -56,4 +56,4 @@ jobs:
             echo "Release already exists; no changes made."
             exit 0
           fi
-          gh release create "$tag" "dist/GTAIV_ANKP_Setup_$VERSION.exe" dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ANKP $VERSION" --notes "Private ANKP installer build." --latest
+          gh release create "$tag" "dist/GTAIV_ANKP_Setup_$VERSION.exe" dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ANKP $VERSION" --notes-file installer/RELEASE_NOTES.md --latest
