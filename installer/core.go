@@ -22,7 +22,7 @@ var payload embed.FS
 
 const gameHash = "08759a5516f9837920ea504436236bbab89d0826a8e4d04ff106345177b5345d"
 const backupFolder = "_SelectiveKR_Backup"
-const version = "1.6.3"
+const version = "1.6.4"
 
 type Entry struct {
 	Path     string `json:"path"`
@@ -67,6 +67,14 @@ func validRel(s string) bool {
 	return true
 }
 func loadPackage(mode string) (Package, error) {
+	p, e := loadPackage163(mode)
+	if e != nil {
+		return p, e
+	}
+	return applyMissionTitles164(mode, p)
+}
+
+func loadPackage163(mode string) (Package, error) {
 	p, e := loadBasePackage(mode)
 	if e != nil {
 		return p, e
@@ -276,6 +284,10 @@ func matchesLegacy(r Record) bool {
 		return true
 	}
 	p, e := loadBasePackage(r.Mode)
+	if e == nil && recordMatches(r, p.Hashes) {
+		return true
+	}
+	p, e = loadPackage163(r.Mode)
 	return e == nil && recordMatches(r, p.Hashes)
 }
 func recordMatches(r Record, hashes map[string]string) bool {

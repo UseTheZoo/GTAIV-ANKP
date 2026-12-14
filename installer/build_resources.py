@@ -10,8 +10,8 @@ def block(key,value=b'',typ=0,children=(),vl=None):
     b=pad(head+value)
     for child in children:b=pad(b+child)
     return struct.pack('<H',len(b))+b[2:]
-values={'CompanyName':'usezoo','FileDescription':'GTA IV 한국어 패치 통합 설치 프로그램','FileVersion':'1.6.3.0','InternalName':'GTAIV_ANKP_Setup','LegalCopyright':'Copyright © 2026 usezoo (installer and ANKP modifications). Original rights belong to their respective owners.','OriginalFilename':'GTAIV_ANKP_Setup_1.6.3.exe','ProductName':'GTA IV All New Korean Patch (ANKP)','ProductVersion':'1.6.3','Comments':'Unofficial community patch installer | https://github.com/UseTheZoo','LegalTrademarks':'Grand Theft Auto and Rockstar trademarks belong to their respective owners.'}
-fixed=struct.pack('<13I',0xfeef04bd,0x10000,0x10006,0x30000,0x10006,0x30000,0x3f,0,0x40004,1,0,0,0)
+values={'CompanyName':'usezoo','FileDescription':'GTA IV 한국어 패치 통합 설치 프로그램','FileVersion':'1.6.4.0','InternalName':'GTAIV_ANKP_Setup','LegalCopyright':'Copyright © 2026 usezoo (installer and ANKP modifications). Original rights belong to their respective owners.','OriginalFilename':'GTAIV_ANKP_Setup_1.6.4.exe','ProductName':'GTA IV All New Korean Patch (ANKP)','ProductVersion':'1.6.4','Comments':'Unofficial community patch installer | https://github.com/UseTheZoo','LegalTrademarks':'Grand Theft Auto and Rockstar trademarks belong to their respective owners.'}
+fixed=struct.pack('<13I',0xfeef04bd,0x10000,0x10006,0x40000,0x10006,0x40000,0x3f,0,0x40004,1,0,0,0)
 ver=block('VS_VERSION_INFO',fixed,children=[block('StringFileInfo',typ=1,children=[block('041204b0',typ=1,children=[block(k,z(v),1) for k,v in values.items()])]),block('VarFileInfo',typ=1,children=[block('Translation',struct.pack('<HH',0x412,1200))])])
 (P/'art/version.bin').write_bytes(ver)
 # Build PE resource hierarchy and RVA relocations. No external dependencies.

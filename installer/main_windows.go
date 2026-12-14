@@ -445,7 +445,7 @@ func paintMain(dc uintptr) {
 	fill(dc, rc(24, 119, 222, 1), border)
 	dtext(dc, "설치 및 관리", rc(28, 139, 210, 22), small, muted, 0x20)
 	dtext(dc, "All New Korean Patch", rc(26, 580, 215, 22), small, muted, 0x20)
-	dtext(dc, "usezoo  ·  v1.6.3", rc(26, 610, 215, 24), font, ink, 0x20)
+	dtext(dc, "usezoo  ·  v1.6.4", rc(26, 610, 215, 24), font, ink, 0x20)
 	if page < 2 {
 		fill(dc, rc(306, 124, 658, 1), border)
 		fill(dc, rc(306, 192, 430, 41), white)
@@ -525,7 +525,7 @@ func render(p int) {
 	}
 	if p == 3 {
 		label("프로그램 정보", 306, 40, 658, 45, large)
-		label("ANKP Installer 1.6.3", 306, 91, 658, 24, small)
+		label("ANKP Installer 1.6.4", 306, 91, 658, 24, small)
 		box(info+"\n\n현재 글꼴 상태: "+fontStatus, 306, 199, 658, 354, true, true)
 		btn(ID_ADMIN, "관리자 권한으로 다시 실행", 306, 571, 318, 43, true)
 		btn(ID_FONTREPO, "Pretendard 글꼴", 640, 571, 324, 43, true)
@@ -591,7 +591,7 @@ https://github.com/orioncactus/pretendard
 
 출처: https://github.com/umin135/IV_KR 의 크레딧
 원본 번역과 기술에 대한 공로는 각 제작자에게 있습니다. 본 프로그램은 공식 배포판이 아닙니다.`
-const info = `설치기 버전 1.6.3 | 오프라인 통합 설치기
+const info = `설치기 버전 1.6.4 | 오프라인 통합 설치기
 설치기 업데이트 탭: 공개/비공개 GitHub Releases 지원. 토큰 저장 후 Windows에서 재조회합니다. 저장 상태와 GitHub 인증 상태를 별도로 표시하며 요청할 때만 최신 버전을 조회합니다.
 제작: usezoo · https://github.com/UseTheZoo
 글꼴: Pretendard 1.3.9 내장 (메모리 등록)
@@ -600,7 +600,7 @@ const info = `설치기 버전 1.6.3 | 오프라인 통합 설치기
 
 본편, TLAD, TBoGT 지원. 미션명 누락 수정 및 순정 로딩 영문 문구를 내장했습니다.
 · 미션명 추가 영문 복원: 본편 97개, TLAD 25개, TBoGT 106개 (1.4)\n· 1.6.3: One Last Thing... 미션 시작 제목 추가 영문 복원
-· 기존 설치기 1.0~1.4 설치 파일 검증 후 변경 텍스트 데이터만 업데이트
+· 1.6.4: 부가 미션 및 레이스 제목 278개 추가 영문 복원\n· 기존 설치기 1.0~1.6.3 설치 파일 검증 후 변경 텍스트 데이터만 업데이트
 · 순정 게임 한글패치: 순정 게임용, 원본 파일 및 ASI 로더 포함
 · FusionFix 호환용 한글패치: FusionFix 설치 환경용, update 폴더 방식
 · 미션명 영어 복원, 선택적 Noto Sans, 차량명 정렬 v2, 이메일 WebFix
@@ -1104,7 +1104,7 @@ func main() {
 	api(u, "AdjustWindowRect", ptr(unsafe.Pointer(&r)), style, 0)
 	ww := uintptr(r.R - r.L)
 	hh := uintptr(r.B - r.T)
-	hwnd = api(u, "CreateWindowExW", 0x80000, uintptr(unsafe.Pointer(cls)), w("GTA IV 한국어 패치 · ANKP Installer 1.6.3"), style, 0x80000000, 0x80000000, ww, hh, 0, 0, inst, 0)
+	hwnd = api(u, "CreateWindowExW", 0x80000, uintptr(unsafe.Pointer(cls)), w("GTA IV 한국어 패치 · ANKP Installer 1.6.4"), style, 0x80000000, 0x80000000, ww, hh, 0, 0, inst, 0)
 	if hwnd == 0 {
 		return
 	}

@@ -145,7 +145,7 @@ func TestAuthenticatedLatestResult(t *testing.T) {
 		code                  int
 		tag                   string
 		wantUpdate, wantError bool
-	}{{200, "1.6.0", false, false}, {200, version, false, false}, {200, "1.6.4", true, false}, {401, "", false, true}, {403, "", false, true}, {404, "", false, true}, {500, "", false, true}} {
+	}{{200, "1.6.0", false, false}, {200, version, false, false}, {200, "1.6.5", true, false}, {401, "", false, true}, {403, "", false, true}, {404, "", false, true}, {500, "", false, true}} {
 		t.Run(fmt.Sprintf("%d-%s", tc.code, tc.tag), func(t *testing.T) {
 			c := &http.Client{Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
 				if req.URL.String() != releaseAPI || req.Header.Get("Authorization") != "Bearer "+token {

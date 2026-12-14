@@ -12,7 +12,7 @@ func TestMissionTitle163(t *testing.T) {
 		t.Run(mode, func(t *testing.T) {
 			base, e := loadBasePackage(mode)
 			if e != nil { t.Fatal(e) }
-			p, e := loadPackage(mode)
+			p, e := loadPackage163(mode)
 			if e != nil { t.Fatal(e) }
 			changed := 0
 			for n, b := range base.Files {
@@ -22,6 +22,8 @@ func TestMissionTitle163(t *testing.T) {
 				}
 			}
 			if changed != 1 { t.Fatal("expected exactly one changed GXT", changed) }
+			p,e=loadPackage(mode)
+			if e!=nil{t.Fatal(e)}
 
 			root := t.TempDir()
 			if mode == "fusionfix" {
